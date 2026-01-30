@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnam 2028 - 4 Couples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c5aa0 0%, #d4734f 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .dates {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .date-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tabs button:hover,
+        .nav-tabs button.active {
+            background: white;
+            color: #2c5aa0;
+            border-bottom-color: #d4734f;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: #2c5aa0;
+            margin-bottom: 30px;
+            font-size: 2em;
+            border-bottom: 3px solid #d4734f;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #d4734f;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .itinerary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .day-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #d4734f;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .day-card h4 {
+            color: #2c5aa0;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .day-card .destination {
+            color: #d4734f;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .activities {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .activities li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .activities li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #d4734f;
+            font-weight: bold;
+        }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .budget-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .budget-item h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .budget-item .amount {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .budget-item .per-day {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .climate-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .climate-table th {
+            background: #2c5aa0;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .climate-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .climate-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .verdict {
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .verdict.excellent {
+            background: #4caf50;
+            color: white;
+        }
+
+        .verdict.good {
+            background: #ff9800;
+            color: white;
+        }
+
+        .verdict.risky {
+            background: #f44336;
+            color: white;
+        }
+
+        .tips {
+            background: #fffbea;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .tips h4 {
+            color: #ff6f00;
+            margin-bottom: 10px;
+        }
+
+        .tips ul {
+            list-style-position: inside;
+            color: #555;
+        }
+
+        .tips li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .highlight-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border: 2px solid #d4734f;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .highlight-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 115, 79, 0.3);
+        }
+
+        .highlight-item .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .highlight-item h5 {
+            color: #2c5aa0;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid #ddd;
+            color: #666;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4734f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .dates {
+                gap: 10px;
+            }
+
+            .date-item {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-tabs button {
+                font-size: 0.85em;
+                padding: 12px 10px;
+                white-space: nowrap;
+                min-width: 80px;
+            }
+
+            .itinerary {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .day-card {
+                padding: 15px;
+            }
+
+            .day-card h4 {
+                font-size: 1.1em;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            .climate-table th,
+            .climate-table td {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.3em;
+            }
+
+            .nav-tabs button {
+                font-size: 0.75em;
+                padding: 10px 8px;
+            }
+
+            .budget-item .amount {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌏 VIETNAM ADVENTURE 2028 🌏</h1>
+            <p>2 semaines d'immersion inoubliable</p>
+            <div class="dates">
+                <div class="date-item">📅 17 OCTOBRE</div>
+                <div class="date-item">➜</div>
+                <div class="date-item">📅 31 OCTOBRE 2028</div>
+                <div class="date-item">👥 4 COUPLES</div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'overview')">📍 Vue d'ensemble</button>
+            <button class="tab-btn" onclick="switchTab(event, 'itinerary')">📋 Itinéraire</button>
+            <button class="tab-btn" onclick="switchTab(event, 'budget')">💰 Budget</button>
+            <button class="tab-btn" onclick="switchTab(event, 'climate')">🌤️ Climat & Info</button>
+            <button class="tab-btn" onclick="switchTab(event, 'practical')">✅ Pratique</button>
+        </div>
+
+        <div class="content">
+            <!-- TAB 1: Vue d'ensemble -->
+            <div id="overview" class="tab-content active">
+                <h2>🎯 Vue d'ensemble du voyage</h2>
+                
+                <p style="font-size: 1.1em; color: #555; margin-bottom: 20px; line-height: 1.8;">
+                    Ce voyage de rêve vous emmène à travers les plus beaux trésors du Vietnam en 15 jours intensément mémorables. 
+                    Du charme millénaire de Hanoi aux merveilles naturelles de la baie d'Halong, en passant par les sites UNESCO 
+                    et les marchés flottants du Mékong, vous découvrirez la diversité stupéfiante du Vietnam.
+                </p>
+
+                <h3>✨ Les immanquables</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0;">
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1763889458/search_images/d940dca809276daa838b68b4e14b7672ed159bb3.jpg" alt="Hoi An Lanterns" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">🏮 Hoi An</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Lanternes & vieille ville UNESCO</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1767878541/search_images/47c8e4df1478dff6447568bae490fb70492edd58.jpg" alt="Halong Bay" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">⛵ Halong Bay</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Croisière entre karsts calcaires</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1764688701/search_images/14503ccc4b51970313acbdec2a13f9bc2878547f.jpg" alt="Sapa Rice Terraces" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">🌾 Sapa</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Rizières en terrasse & trekking</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1763067282/search_images/6ce8d59cb96842b30b39470b82c27e2b0b4f15ec.jpg" alt="Mekong Delta" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">🚤 Delta Mékong</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Marchés flottants authentiques</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1769684035/search_images/cc1841d2b94d3bcb96a30d87ad5314882bd3a4f6.jpg" alt="Hanoi Old Quarter" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">🏛️ Hanoi</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Vieille ville & street food</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1765847733/search_images/cc1e48585ddb862c55e9dac1b7c6ffcbf3f8103e.jpg" alt="Ninh Binh" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px 15px;">
+                            <h5 style="margin: 0 0 5px; font-size: 1.2em;">🗻 Ninh Binh</h5>
+                            <p style="margin: 0; font-size: 0.9em; opacity: 0.95;">Baie d'Halong terrestre</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <div class="emoji">🏮</div>
+                        <h5>Hoi An Lanterns</h5>
+                        <p>Vieille ville magique avec ses lanternes colorées</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🚤</div>
+                        <h5>Halong Bay</h5>
+                        <p>Croisière époustouflante dans les karsts calcaires</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🌾</div>
+                        <h5>Sapa Trekking</h5>
+                        <p>Randonnée dans les rizières en terrasse</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🚤</div>
+                        <h5>Mékong Delta</h5>
+                        <p>Marchés flottants et villages authentiques</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🏛️</div>
+                        <h5>Hanoi Old Quarter</h5>
+                        <p>Chaos organisé et street food incroyable</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🎭</div>
+                        <h5>Culture locale</h5>
+                        <p>Temples, pagodes et rencontres authentiques</p>
+                    </div>
+                </div>
+
+                <h3>🌟 Points forts de cet itinéraire</h3>
+                <div class="tips">
+                    <h4>✓ Optimisé pour 8 personnes</h4>
+                    <ul>
+                        <li><strong>Rythme relaxant :</strong> Changement tous les 3 jours = pas fatiguant</li>
+                        <li><strong>Mix parfait :</strong> Aventure, culture, détente et gastronomie</li>
+                        <li><strong>Flux géographique :</strong> Nord → Centre → Sud (direction naturelle)</li>
+                        <li><strong>Climat optimal :</strong> Octobre = transition douce, mois transitoire</li>
+                        <li><strong>Groupe cohérent :</strong> Transports et hébergements groupés = économies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB 2: Itinéraire détaillé -->
+            <div id="itinerary" class="tab-content">
+                <h2>📋 Itinéraire jour par jour</h2>
+                
+                <div class="itinerary">
+                    <div class="day-card">
+                        <h4>JOURS 1-2</h4>
+                        <div class="destination">🏛️ HANOI - Capitale du Vietnam</div>
+                        <ul class="activities">
+                            <li>Jour 1 : Arrivée, installation, repos</li>
+                            <li>Jour 2 : Vieille ville de Hanoi</li>
+                            <li>Lacs Hoan Kiem et Tay</li>
+                            <li>Street food tour (découverte culinaire)</li>
+                            <li>Marché de nuit</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Hôtel :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOUR 3</h4>
+                        <div class="destination">🗻 NINH BINH - Baie d'Halong terrestre</div>
+                        <ul class="activities">
+                            <li>Route vers Ninh Binh (3h de route)</li>
+                            <li>Tam Coc : bateau et paysages magiques</li>
+                            <li>Pagode de Bai Dinh (plus grande du Vietnam)</li>
+                            <li>Randonnée facile dans les pitons calcaires</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 1 | <strong>Hôtel :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOURS 4-5</h4>
+                        <div class="destination">⛵ HALONG BAY - Croisière légendaire</div>
+                        <ul class="activities">
+                            <li>Route vers Halong (2h)</li>
+                            <li>Croisière 2 jours/1 nuit en jonque</li>
+                            <li>Grotte de Sung Sot</li>
+                            <li>Île de Ti Top</li>
+                            <li>Kayak dans les grottes marines</li>
+                            <li>Baignade et détente</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Nuit à bord :</strong> Jonque 4★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOURS 6-7</h4>
+                        <div class="destination">🏮 HOI AN - Charme ancien UNESCO</div>
+                        <ul class="activities">
+                            <li>Retour à Hanoi - Vol vers Hoi An (2h)</li>
+                            <li>Vieille ville UNESCO (lanternes, temples)</li>
+                            <li>Visite du marché local</li>
+                            <li>Balade à vélo dans les villages environnants</li>
+                            <li>Atelier de confection de lanterne</li>
+                            <li>Plage de Cua Dai</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Hôtel :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOURS 8-9</h4>
+                        <div class="destination">🏙️ HO CHI MINH CITY - Saigon moderne</div>
+                        <ul class="activities">
+                            <li>Vol vers Ho Chi Minh (1h30)</li>
+                            <li>Visite de la cathédrale de Saigon</li>
+                            <li>Palais de l'Indépendance</li>
+                            <li>Tunnels de Cu Chi (histoire Vietnam)</li>
+                            <li>Temple Caodaïste (spiritualité locale)</li>
+                            <li>Quartier de Cholon et sa gastronomie</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Hôtel :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOURS 10-12</h4>
+                        <div class="destination">🚤 DELTA DU MEKONG - Venise d'Asie</div>
+                        <ul class="activities">
+                            <li>Route vers My Tho (1h30)</li>
+                            <li>Marché flottant (Cai Rang ou Phong Dien)</li>
+                            <li>Promenade en bateau traditionnel</li>
+                            <li>Îles du Delta (cocotiers, jardins)</li>
+                            <li>Visite de vergers locaux</li>
+                            <li>Nuit en maison d'hôte traditionnelle</li>
+                            <li>Dégustation de fruits tropicaux</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Guesthouse :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOURS 13-14</h4>
+                        <div class="destination">🏖️ REPOS & EXPLORATION</div>
+                        <ul class="activities">
+                            <li>Retour à Ho Chi Minh</li>
+                            <li>Jour libre (shopping, musée, repos)</li>
+                            <li>Brunch au bord de la rivière Saigon</li>
+                            <li>Dernières emplettes/souvenirs</li>
+                            <li>Dîner de groupe d'adieu</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Nuits :</strong> 2 | <strong>Hôtel :</strong> 3★</p>
+                    </div>
+
+                    <div class="day-card">
+                        <h4>JOUR 15</h4>
+                        <div class="destination">✈️ RETOUR</div>
+                        <ul class="activities">
+                            <li>Dernier petit-déj vietnamien</li>
+                            <li>Transfert à l'aéroport</li>
+                            <li>Vol de retour vers la France</li>
+                            <li>Souvenirs plein la tête !</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: #666;"><strong>Départ :</strong> Matin</p>
+                    </div>
+                </div>
+
+                <div class="tips" style="margin-top: 30px;">
+                    <h4>💡 Note importante sur le climat</h4>
+                    <p style="margin-top: 10px;">
+                        <strong>Octobre au Vietnam = saison de transition.</strong> Le Nord (Hanoi, Halong) profite de la fin de l'humidité 
+                        avec des températures agréables (20-27°C). C'est le <strong>meilleur moment</strong> pour cette région.
+                        Le Centre (Hoi An) peut avoir des pluies mais elles rendent les paysages encore plus beaux. 
+                        Le Sud reste tropical mais c'est acceptable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TAB 3: Budget -->
+            <div id="budget" class="tab-content">
+                <h2>💰 Budget détaillé & Estimations</h2>
+
+                <div class="budget-grid">
+                    <div class="budget-item">
+                        <h4>Par personne (hors vols)</h4>
+                        <div class="amount">1 260€</div>
+                        <div class="per-day">~84€/jour</div>
+                    </div>
+                    <div class="budget-item">
+                        <h4>Total groupe 8 pers</h4>
+                        <div class="amount">10 080€</div>
+                        <div class="per-day">15 jours</div>
+                    </div>
+                    <div class="budget-item">
+                        <h4>Vol Paris → Hanoi</h4>
+                        <div class="amount">~900€</div>
+                        <div class="per-day">par personne (A/R)</div>
+                    </div>
+                </div>
+
+                <h3>Ventilation du budget (par personne)</h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <thead>
+                        <tr style="background: #2c5aa0; color: white;">
+                            <th style="padding: 15px; text-align: left;">Catégorie</th>
+                            <th style="padding: 15px; text-align: center;">Coût</th>
+                            <th style="padding: 15px; text-align: left;">Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 15px;">🏨 Hébergement</td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold;">450€</td>
+                            <td style="padding: 15px;">Hôtels 3★ & jonque (30-40€/nuit)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 15px;">🍜 Repas</td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold;">280€</td>
+                            <td style="padding: 15px;">Mix street food + restaurants locaux (~18€/jour)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 15px;">🚌 Transport interne</td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold;">250€</td>
+                            <td style="padding: 15px;">Vols internes (Hanoi-Da Nang 90€ + Da Nang-HCMC 80€), taxi, bus</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 15px;">🎭 Activités</td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold;">180€</td>
+                            <td style="padding: 15px;">Croisière, treks, visites touristiques</td>
+                        </tr>
+                        <tr style="background: #f0f0f0;">
+                            <td style="padding: 15px;"><strong>📊 TOTAL</strong></td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold; font-size: 1.2em;">1 260€</td>
+                            <td style="padding: 15px;"><strong>Hors vols internationaux</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tips">
+                    <h4>💡 Conseils budget</h4>
+                    <ul>
+                        <li><strong>Vols A/R Paris → Vietnam :</strong> Comptez 800-1000€/pers (booké à l'avance)</li>
+                        <li><strong>Vols internes détaillés :</strong> Hanoi → Da Nang (~90€) + Da Nang → Ho Chi Minh (~80€) avec bagages inclus</li>
+                        <li><strong>Compagnies low-cost :</strong> VietJet et Bamboo Airways moins chers mais bagages payants (Vietnam Airlines = confort)</li>
+                        <li><strong>Virements groupés :</strong> Plus avantageux ! Demandez des réductions pour groupe de 8</li>
+                        <li><strong>Ronde de secours :</strong> Ajoutez 150-200€ de marge personnelle pour imprévus/souvenirs</li>
+                        <li><strong>Avantage groupe :</strong> À 8, vous pouvez négocier des tarifs sur la croisière Halong</li>
+                        <li><strong>Assurance voyage :</strong> 50-100€ par personne (fortement recommandée)</li>
+                        <li><strong>Visa Vietnam :</strong> ~25-40€ par personne (se faire en ligne avant, plus rapide)</li>
+                    </ul>
+                </div>
+
+                <h3>Exemple budget total par couple</h3>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-top: 20px;">
+                    <p style="font-size: 1.1em; margin-bottom: 15px;">Pour 2 personnes :</p>
+                    <ul style="list-style-position: inside; line-height: 2;">
+                        <li>Sur place (15 jours) : 2 × 1 260€ = <strong>2 520€</strong></li>
+                        <li>Vols A/R : 2 × 900€ = <strong>1 800€</strong></li>
+                        <li>Visas : 2 × 30€ = <strong>60€</strong></li>
+                        <li>Assurance : 2 × 75€ = <strong>150€</strong></li>
+                        <li style="border-top: 2px solid rgba(255,255,255,0.3); padding-top: 15px; margin-top: 15px;"><strong>TOTAL COUPLE : 4 530€</strong></li>
+                    </ul>
+                    <p style="font-size: 0.95em; margin-top: 20px; opacity: 0.9;">Soit environ <strong>2 265€ par personne</strong> tous frais inclus</p>
+                </div>
+            </div>
+
+            <!-- TAB 4: Climat & Infos -->
+            <div id="climate" class="tab-content">
+                <h2>🌤️ Climat & Informations pratiques</h2>
+
+                <h3>Météo en octobre 2028 - Région par région</h3>
+                <table class="climate-table">
+                    <thead>
+                        <tr>
+                            <th>Région</th>
+                            <th>Température</th>
+                            <th>Humidité</th>
+                            <th>Pluie</th>
+                            <th>Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>🏛️ Nord (Hanoi, Halong, Sapa)</strong></td>
+                            <td>20-27°C</td>
+                            <td>Modérée</td>
+                            <td>25%</td>
+                            <td><span class="verdict excellent">EXCELLENT</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>🏮 Centre (Hoi An, Da Nang)</strong></td>
+                            <td>24-29°C</td>
+                            <td>Très haute</td>
+                            <td>60%</td>
+                            <td><span class="verdict risky">RISQUÉ</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>🏙️ Sud (HCMC, Mékong)</strong></td>
+                            <td>26-32°C</td>
+                            <td>Haute</td>
+                            <td>40%</td>
+                            <td><span class="verdict good">BON</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tips" style="margin-top: 30px;">
+                    <h4>🎒 Quoi emballer pour octobre ?</h4>
+                    <ul>
+                        <li><strong>Vêtements légers :</strong> Coton, lin, tissus respirants</li>
+                        <li><strong>Imperméable/Poncho :</strong> Pour les averses tropicales</li>
+                        <li><strong>Chaussures :</strong> Baskets de rando + sandales confortables + tongs</li>
+                        <li><strong>Chapeau/Casquette :</strong> Protection solaire</li>
+                        <li><strong>Lunettes de soleil :</strong> UV très forts</li>
+                        <li><strong>Crème solaire :</strong> Indice 50+ (acheter sur place aussi)</li>
+                        <li><strong>Répellent moustiques :</strong> Indispensable (dengue, paludisme région du Sud)</li>
+                        <li><strong>Médicaments perso :</strong> Anti-diarrhée, paracétamol, pansements</li>
+                        <li><strong>Prise adaptateur :</strong> 2 broches plate (220V, 50Hz)</li>
+                        <li><strong>Câbles de charge :</strong> Power bank recommandée</li>
+                    </ul>
+                </div>
+
+                <h3>📱 Informations pratiques</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">✈️ Vols & Arrivée</h4>
+                        <p><strong>Aéroports :</strong> Hanoi (HAN) - Arrivée / HCMC (SGN) - Départ</p>
+                        <p><strong>Décalage horaire :</strong> +7h (hiver) / +6h (été)</p>
+                        <p><strong>Visa :</strong> E-visa obligatoire (faire en ligne)</p>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">💵 Monnaie & Paiement</h4>
+                        <p><strong>Monnaie :</strong> Dong vietnamien (VND)</p>
+                        <p><strong>1€ ≈ 27 000 VND</strong></p>
+                        <p><strong>Retrait :</strong> ATM partout (Mastercard/Visa)</p>
+                        <p><strong>Cartes :</strong> Acceptées en hôtels/restaurants touristiques</p>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">🍜 Gastronomie</h4>
+                        <p><strong>Spécialités :</strong> Pho, banh mi, nem, spring rolls</p>
+                        <p><strong>Eau :</strong> Boire embouteillée</p>
+                        <p><strong>Glaçons :</strong> Préférer éviter</p>
+                        <p><strong>Risque gastro :</strong> Modéré avec prudence</p>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">📞 Connectivité</h4>
+                        <p><strong>WiFi :</strong> Très bon en hôtels/cafés</p>
+                        <p><strong>SIM locale :</strong> Pas cher (eSIM ou physique)</p>
+                        <p><strong>Applications :</strong> Google Maps, Grab (taxi), Zalo</p>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">🏥 Santé</h4>
+                        <p><strong>Vaccins :</strong> Consulter votre médecin</p>
+                        <p><strong>Assurance :</strong> Fortement recommandée</p>
+                        <p><strong>Hôpitaux :</strong> Bons en villes principales</p>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid #d4734f;">
+                        <h4 style="color: #2c5aa0; margin-bottom: 10px;">🗣️ Langue</h4>
+                        <p><strong>Langue :</strong> Vietnamien (guides francophones dispo)</p>
+                        <p><strong>Anglais :</strong> Peu parlé hors tourisme</p>
+                        <p><strong>Traducteur :</strong> App Google Translate offline</p>
+                    </div>
+                </div>
+
+                <div class="tips">
+                    <h4>⚠️ Points d'attention</h4>
+                    <ul>
+                        <li>Trafic routier intense = conduire difficile, préférer taxi/bus</li>
+                        <li>Pluies tropicales peuvent être fortes mais brèves</li>
+                        <li>Humidité très élevée surtout centre/sud (vêtements respirants!)</li>
+                        <li>Cyclones : Octobre début de saison, mais risque limité</li>
+                        <li>Moustiques actifs surtout au coucher/lever du soleil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB 5: Pratique -->
+            <div id="practical" class="tab-content">
+                <h2>✅ Checklist & Conseils pratiques</h2>
+
+                <h3>📋 À faire avant le départ</h3>
+                <div class="tips" style="margin: 20px 0;">
+                    <ul>
+                        <li>☐ Vérifier passeports (validité 6 mois minimum)</li>
+                        <li>☐ Demander visa e-Vietnam (25-40€, 3-5 jours)</li>
+                        <li>☐ Consulter médecin pour vaccins (fièvre jaune, typhoïde, hépatite A)</li>
+                        <li>☐ Souscrire assurance voyage annulation/rapatriement</li>
+                        <li>☐ Prévenir sa banque (déblocage cartes à l'étranger)</li>
+                        <li>☐ Faire photocopies passeports/visas (format PDF sur téléphone)</li>
+                        <li>☐ Acheter tenue de rando/chaussures confortables</li>
+                        <li>☐ Télécharger cartes offline (Google Maps)</li>
+                        <li>☐ Réserver croisière Halong & vols internes à l'avance</li>
+                        <li>☐ Créer groupe WhatsApp/Telegram pour l'équipe</li>
+                    </ul>
+                </div>
+
+                <h3>🎒 Packing essentiels</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">👕 Vêtements</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>7 t-shirts légers</li>
+                            <li>2 shorts</li>
+                            <li>2 pantalons légers</li>
+                            <li>1 veste légère (éviter froid clim)</li>
+                            <li>7 sous-vêtements</li>
+                            <li>1 tenue formelle (resto chic)</li>
+                            <li>1 maillot 2-pièces</li>
+                            <li>Chaussettes (rares à trouver)</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">👟 Chaussures</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Baskets de rando</li>
+                            <li>Sandales confortables</li>
+                            <li>Tongs/flip-flops</li>
+                            <li>Pas besoin de talons haut</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">🧴 Toilettage & Hygiène</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Crème solaire 50+</li>
+                            <li>Répellent moustiques</li>
+                            <li>Dentifrice/brosse</li>
+                            <li>Déodorant (acheter sur place)</li>
+                            <li>Savon/gel douche</li>
+                            <li>Shampoing</li>
+                            <li>Tampons/serviettes (types limités)</li>
+                            <li>Rasoir</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">💊 Santé & Médicaments</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Anti-diarrhée (Imodium)</li>
+                            <li>Paracétamol/Ibuprofène</li>
+                            <li>Antihistaminique</li>
+                            <li>Pansements/désinfectant</li>
+                            <li>Médicaments personnels</li>
+                            <li>Ordonnances doubles</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">🔌 Tech & Électronique</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Téléphone + chargeur</li>
+                            <li>Power bank (2x)</li>
+                            <li>Adaptateur prise vietnamienne</li>
+                            <li>Câbles USB</li>
+                            <li>Appareil photo</li>
+                            <li>Carte mémoire SD</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">📄 Documents & Argent</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Passeport original + copies</li>
+                            <li>Cartes de crédit (Mastercard/Visa)</li>
+                            <li>Assurance (copie papier)</li>
+                            <li>Numéros d'urgence</li>
+                            <li>Réservations (printouts/PDF)</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0f0f0; padding: 20px; border-radius: 10px;">
+                        <h4 style="color: #d4734f;">🎒 Divers</h4>
+                        <ul style="list-style-position: inside;">
+                            <li>Sac de rando (30L)</li>
+                            <li>Pochette imperméable</li>
+                            <li>Châle/sarong (polyvalent)</li>
+                            <li>Lunettes de soleil</li>
+                            <li>Chapeau/casquette</li>
+                            <li>Parapluie/poncho pluie</li>
+                            <li>Petite lampe torche</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>🌟 Conseils pour vivre la meilleure expérience</h3>
+                <div class="tips">
+                    <ul>
+                        <li><strong>Lever tôt :</strong> Coucher à 19h-20h, réveil à 5h30 pour votre propre rythme</li>
+                        <li><strong>Prendre du temps :</strong> 3 jours par destination = bon rythme, pas trop rapide</li>
+                        <li><strong>Manger local :</strong> Riz, pho, banh mi = moins cher et savoureux</li>
+                        <li><strong>Négocier :</strong> Taxi/marché = normal ! (poliment)</li>
+                        <li><strong>Respecter la culture :</strong> Pagodes = habits décents, retirer chaussures</li>
+                        <li><strong>Interaction :</strong> Les Vietnamiens adorent les photos de groupe</li>
+                        <li><strong>Transports de groupe :</strong> À 8, louer un minibus peut être plus économique</li>
+                        <li><strong>Guides locaux :</strong> Vraiment utiles pour comprendre la culture profonde</li>
+                        <li><strong>Pause climatisation :</strong> Entrer dans les musées/cafés pour décompresser</li>
+                        <li><strong>Moment de détente :</strong> Prévoyez du temps libre individuel (certains rythmes différents)</li>
+                    </ul>
+                </div>
+
+                <h3>🤝 Organisation du groupe (8 personnes)</h3>
+                <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 30px; border-radius: 10px; margin: 20px 0;">
+                    <h4 style="color: #d4734f; margin-bottom: 15px;">Point crucial : coordination</h4>
+                    <ul style="list-style-position: inside; color: #555;">
+                        <li><strong>Désigner 1-2 coordinateurs :</strong> Gérés réservations, horaires</li>
+                        <li><strong>Groupe WhatsApp :</strong> Communications avant/pendant le voyage</li>
+                        <li><strong>Budget partagé :</strong> Peut-être caisse commune pour transports groupés</li>
+                        <li><strong>Rythme harmonisé :</strong> Décider à l'avance : matin tôt ou tranquille ?</li>
+                        <li><strong>Flexibilité :</strong> Permettre moments seuls (café, shopping, repos)</li>
+                        <li><strong>Point du jour :</strong> Briefing quotidien sur la journée (15 min)</li>
+                        <li><strong>Numéros d'urgence :</strong> Tous avoir les contacts des hôtels/guide</li>
+                    </ul>
+                </div>
+
+                <h3>💪 Préparation physique</h3>
+                <div class="tips" style="background: #f0f8ff; border-left-color: #667eea;">
+                    <h4 style="color: #667eea;">Avant le voyage</h4>
+                    <ul>
+                        <li>Randonnée Sapa : facile à modérée (2-3h), pas très exigeant</li>
+                        <li>Marche vieille ville : modérée, pavés = peut être fatiguant</li>
+                        <li>Croisière Halong : zéro effort physique (repos !)</li>
+                        <li>Marchés flottants : bateau = confortable</li>
+                        <li><strong>Conseil :</strong> Simple marche régulière suffit, pas besoin entraînement spécial</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h3 style="color: #2c5aa0; margin-bottom: 20px;">🎉 Prêts pour l'aventure vietnamienne ?</h3>
+            <p style="margin-bottom: 20px; font-size: 1.1em;">
+                Ce voyage promet d'être <strong>inoubliable</strong> : culture, nature, gastronomie, 
+                rencontres authentiques et moments de partage en groupe. 
+                Le Vietnam vous attend avec ses paysages spectaculaires et sa chaleur humaine !
+            </p>
+            <div style="margin: 30px 0;">
+                <p style="margin-bottom: 15px;"><strong>Prochaines étapes :</strong></p>
+                <ul style="list-style-position: inside; color: #666; line-height: 2;">
+                    <li>✓ Valider ensemble cet itinéraire</li>
+                    <li>✓ Réserver vols A/R (8-10 semaines avant)</li>
+                    <li>✓ Demander e-visa Vietnam</li>
+                    <li>✓ Réserver croisière Halong (groupe)</li>
+                    <li>✓ Créer groupe coordination</li>
+                    <li>✓ Consulter médecin pour vaccins</li>
+                    <li>✓ Préparer ses valises en octobre</li>
+                </ul>
+            </div>
+            <p style="margin-top: 30px; color: #999; font-size: 0.95em;">
+                <em>Itinéraire créé pour 4 couples (8 personnes) | 17-31 octobre 2028 | 15 jours</em><br>
+                <strong>Bon voyage ! 🇻🇳✈️</strong>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
